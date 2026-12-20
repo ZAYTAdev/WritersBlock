@@ -39,6 +39,7 @@ export default function App() {
   const activeProjectTitle = projects.find(p => p.id === activeProjectId)?.title;
   const { onActivity: onWritingActivity, endSession: endWritingSession } = useWritingSession(activeProjectId, activeChapterId, activeProjectTitle);
   const onWritingActivityRef = useRef(onWritingActivity);
+  const endWritingSessionRef = useRef(endWritingSession);
 
   const activeChapterIdRef = useRef<string | null>(null);
   const autoSaveRef = useRef(autoSave);
@@ -49,6 +50,7 @@ export default function App() {
   useEffect(() => { autoSaveRef.current = autoSave; }, [autoSave]);
   useEffect(() => { saveNowRef.current = saveNow; }, [saveNow]);
   useEffect(() => { onWritingActivityRef.current = onWritingActivity; }, [onWritingActivity]);
+  useEffect(() => { endWritingSessionRef.current = endWritingSession; }, [endWritingSession]);
   useEffect(() => { currentPageRef.current = currentPage; }, [currentPage]);
 
   const savePosition = useCallback(async () => {
@@ -91,11 +93,12 @@ export default function App() {
           try {
             await flushSave();
             await savePosition();
-            await endWritingSession();
+            endWritingSessionRef.current();
           } catch (err) {
             console.error("Save on close failed:", err);
+          } finally {
+            getCurrentWindow().destroy();
           }
-          getCurrentWindow().destroy();
         }).then(fn => { unlisten = fn; });
       });
     }
