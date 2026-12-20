@@ -1,0 +1,152 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: 'Clash Display';
+  src: url('../assets/fonts/ClashDisplay-Variable.woff2') format('woff2-variations');
+  font-weight: 200 700;
+  font-display: swap;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Clash Display';
+  src: url('../assets/fonts/ClashDisplay-Light.woff2') format('woff2');
+  font-weight: 300;
+  font-display: swap;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Clash Display';
+  src: url('../assets/fonts/ClashDisplay-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Clash Display';
+  src: url('../assets/fonts/ClashDisplay-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-display: swap;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Clash Display';
+  src: url('../assets/fonts/ClashDisplay-Semibold.woff2') format('woff2');
+  font-weight: 600;
+  font-display: swap;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Clash Display';
+  src: url('../assets/fonts/ClashDisplay-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+  font-style: normal;
+}
+
+:root {
+  --bg-app: #0f0f14;
+  --bg-sidebar: #131318;
+  --bg-paper: #1c1c24;
+  --bg-toolbar: #18181f;
+  --bg-toolbar-hover: #22222c;
+  --bg-input: #1a1a22;
+
+  --text-primary: #d4a574;
+  --text-secondary: #8a7560;
+  --text-heading: #e8c89a;
+  --text-muted: #5a5060;
+  --text-toolbar: #b09070;
+
+  --accent-red: #c0392b;
+  --accent-gold: #c8a96e;
+  --accent-gold-dim: rgba(200, 169, 110, 0.15);
+
+  --shadow-toolbar: 0 4px 24px rgba(0, 0, 0, 0.5);
+  --shadow-paper: 0 0 40px rgba(0, 0, 0, 0.3);
+  --border-subtle: rgba(255, 255, 255, 0.06);
+  --border-sidebar: rgba(255, 255, 255, 0.04);
+
+  --sidebar-width: 240px;
+  --toolbar-height: 48px;
+
+  --font-display: 'Clash Display', system-ui, sans-serif;
+  --editor-font-size: 16px;
+}
+
+[data-theme="light"] {
+  --bg-app: #f0ece4;
+  --bg-sidebar: #e8e2d8;
+  --bg-paper: #faf8f4;
+  --bg-toolbar: #f5f1eb;
+  --bg-toolbar-hover: #ebe5db;
+  --bg-input: #ede9e1;
+
+  --text-primary: #3a3028;
+  --text-secondary: #6b5e50;
+  --text-heading: #2a2018;
+  --text-muted: #9a8e80;
+  --text-toolbar: #6b5e50;
+
+  --accent-red: #c0392b;
+  --accent-gold: #8a7340;
+  --accent-gold-dim: rgba(138, 115, 64, 0.12);
+
+  --shadow-toolbar: 0 4px 24px rgba(0, 0, 0, 0.1);
+  --shadow-paper: 0 0 40px rgba(0, 0, 0, 0.06);
+  --border-subtle: rgba(0, 0, 0, 0.08);
+  --border-sidebar: rgba(0, 0, 0, 0.06);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  background: var(--bg-app);
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: 15px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: var(--accent-gold-dim);
+  color: var(--text-heading);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+[data-theme="light"] ::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.12);
+}
+
+[data-theme="light"] ::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.22);
+}
