@@ -1,6 +1,4 @@
-# Tauri + React + Typescript
-
-This template should help get you started developing with Tauri, React and Typescript in Vite.
+This is an app VIBECODED BY CLAUDE, to function as a writing app for my games. It's AI Slop, but it can be a useful app so if you need it use it.
 
 ## Recommended IDE Setup
 
