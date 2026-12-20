@@ -4,7 +4,7 @@ mod db;
 
 use db::Database;
 use std::path::PathBuf;
-use tauri::Manager;
+use tauri::{Manager, RunEvent, WindowEvent};
 
 fn get_portable_saves_dir() -> PathBuf {
     // Portable app: Saves folder next to the executable
@@ -38,7 +38,7 @@ fn read_config_data_dir(saves_dir: &PathBuf) -> Option<PathBuf> {
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
-    tauri::Builder::default()
+    let app = tauri::Builder::default()
         .plugin(tauri_plugin_opener::init())
         .plugin(tauri_plugin_dialog::init())
         .setup(|app| {
@@ -79,8 +79,14 @@ pub fn run() {
             commands::get_data_dir,
             commands::change_data_dir,
         ])
-        .run(tauri::generate_context!())
-        .expect("error while running tauri application");
+        .build(tauri::generate_context!())
+        .expect("error while building tauri application");
+
+    app.run(|_app, event| {
+        if let RunEvent::WindowEvent { event: WindowEvent::Destroyed, .. } = &event {
+            std::process::exit(0);
+        }
+    });
 }
 
 pub struct DataDirState {

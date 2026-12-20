@@ -39,7 +39,6 @@ export default function App() {
   const activeProjectTitle = projects.find(p => p.id === activeProjectId)?.title;
   const { onActivity: onWritingActivity, endSession: endWritingSession } = useWritingSession(activeProjectId, activeChapterId, activeProjectTitle);
   const onWritingActivityRef = useRef(onWritingActivity);
-  const endWritingSessionRef = useRef(endWritingSession);
 
   const activeChapterIdRef = useRef<string | null>(null);
   const autoSaveRef = useRef(autoSave);
@@ -50,7 +49,6 @@ export default function App() {
   useEffect(() => { autoSaveRef.current = autoSave; }, [autoSave]);
   useEffect(() => { saveNowRef.current = saveNow; }, [saveNow]);
   useEffect(() => { onWritingActivityRef.current = onWritingActivity; }, [onWritingActivity]);
-  useEffect(() => { endWritingSessionRef.current = endWritingSession; }, [endWritingSession]);
   useEffect(() => { currentPageRef.current = currentPage; }, [currentPage]);
 
   const savePosition = useCallback(async () => {
@@ -84,30 +82,11 @@ export default function App() {
     document.addEventListener("visibilitychange", handleVisibilityChange);
     window.addEventListener("blur", handleBlur);
 
-    let unlisten: (() => void) | null = null;
-    const isTauri = !!(window as any).__TAURI_INTERNALS__;
-    if (isTauri) {
-      import("@tauri-apps/api/window").then(({ getCurrentWindow }) => {
-        getCurrentWindow().onCloseRequested(async (event) => {
-          event.preventDefault();
-          try {
-            await flushSave();
-            await savePosition();
-            endWritingSessionRef.current();
-          } catch (err) {
-            console.error("Save on close failed:", err);
-          } finally {
-            getCurrentWindow().destroy();
-          }
-        }).then(fn => { unlisten = fn; });
-      });
-    }
     window.addEventListener("beforeunload", () => flushSave());
 
     return () => {
       document.removeEventListener("visibilitychange", handleVisibilityChange);
       window.removeEventListener("blur", handleBlur);
-      unlisten?.();
     };
   }, [flushSave, savePosition]);
 
